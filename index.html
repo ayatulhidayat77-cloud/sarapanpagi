@@ -72,7 +72,7 @@
   <!-- Sticky Navbar -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-amber-200/80 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#beranda" class="flex items-center gap-2.5 min-w-0 group">
+      <a id="brandLogoLink" href="#beranda" class="flex items-center gap-2.5 min-w-0 group select-none">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-red-600 flex items-center justify-center text-white shadow-sm shrink-0">
           <i data-lucide="utensils" class="w-5 h-5"></i>
         </div>
@@ -95,9 +95,9 @@
           <span id="historyCountBadge" class="hidden px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-600 text-white">0</span>
         </button>
 
-        <button id="btnOpenManage" type="button" title="Kelola Warung" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-700 bg-stone-100 hover:bg-stone-200 border border-stone-200 transition-colors">
-          <i data-lucide="settings" class="w-4 h-4 text-stone-600"></i>
-          <span class="hidden lg:inline">Kelola</span>
+        <button id="btnOpenManage" type="button" title="Panel Admin Warung" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-amber-950 bg-amber-200/80 hover:bg-amber-300 border border-amber-300 transition-colors">
+          <i data-lucide="shield-check" class="w-4 h-4 text-amber-900"></i>
+          <span class="hidden sm:inline">Admin</span>
         </button>
 
         <button id="btnOpenCart" type="button" class="relative inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-pandan hover:bg-green-800 shadow-sm transition-colors">
@@ -142,20 +142,20 @@
               <i data-lucide="book-open" class="w-4 h-4"></i>
               Lihat Daftar Menu
             </a>
-            <a href="https://wa.me/6283120977383?text=Halo%20Warung%20Makan%20Sarapan%20Pagi%2C%20saya%20ingin%20memesan%20sarapan." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-pandan hover:bg-green-700 text-white font-bold text-sm shadow-md transition-colors">
+            <a id="heroWaLink" href="https://wa.me/6283120977383?text=Halo%20Warung%20Makan%20Sarapan%20Pagi%2C%20saya%20ingin%20memesan%20sarapan." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-pandan hover:bg-green-700 text-white font-bold text-sm shadow-md transition-colors">
               <i data-lucide="message-circle" class="w-4 h-4"></i>
-              WA: 0831-2097-7383
+              <span>WA: <span id="heroWaText">0831-2097-7383</span></span>
             </a>
           </div>
 
           <div class="mt-6 pt-4 border-t border-white/20 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-stone-200">
             <span class="inline-flex items-center gap-1.5">
               <i data-lucide="tag" class="w-4 h-4 text-amber-400"></i>
-              Harga mulai Rp 2.000
+              <span id="heroMinPriceText">Harga mulai Rp 2.000</span>
             </span>
             <span class="inline-flex items-center gap-1.5">
               <i data-lucide="qr-code" class="w-4 h-4 text-amber-400"></i>
-              Pembayaran QRIS A/n Asep Saepudin
+              <span>Pembayaran QRIS A/n <span id="heroQrisOwner">Asep Saepudin</span></span>
             </span>
             <span class="inline-flex items-center gap-1.5">
               <i data-lucide="phone-call" class="w-4 h-4 text-amber-400"></i>
@@ -188,7 +188,7 @@
             />
           </div>
           <div id="categoryFilterGroup" class="flex items-center gap-1.5 bg-amber-100/70 p-1 rounded-xl border border-amber-200/80">
-            <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors bg-espresso text-white">Semua (7)</button>
+            <button id="catBtnAll" type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors bg-espresso text-white">Semua (7)</button>
             <button type="button" data-cat="utama" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors text-stone-700 hover:bg-white/80">Menu Utama</button>
             <button type="button" data-cat="tambahan" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-colors text-stone-700 hover:bg-white/80">Lauk Tambahan</button>
           </div>
@@ -249,17 +249,17 @@
               <div id="qrisPreviewContainer" class="w-full flex flex-col items-center">
                 <!-- Rendered by JS -->
               </div>
-              <div class="mt-3 px-4 py-1.5 rounded-full bg-amber-100 text-espresso text-sm font-extrabold border border-amber-200">
+              <div id="qrisOwnerBadge" class="mt-3 px-4 py-1.5 rounded-full bg-amber-100 text-espresso text-sm font-extrabold border border-amber-200">
                 A/n : Asep Saepudin
               </div>
             </div>
           </div>
 
-          <div class="mt-5 flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-stone-100">
-            <span class="text-xs text-stone-500">Pemilik warung dapat mengunggah gambar QRIS asli agar tampil langsung di sini.</span>
+          <div id="qrisAdminFooter" class="mt-5 flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-stone-100">
+            <span class="text-xs text-stone-500">Admin dapat mengganti nama pemilik &amp; gambar QRIS kapan saja.</span>
             <button id="btnQuickUploadQris" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition-colors">
               <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-              Unggah Gambar QRIS
+              Kelola QRIS
             </button>
           </div>
         </div>
@@ -281,8 +281,8 @@
 
             <div class="mt-6 p-4 rounded-2xl bg-white/10 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span class="block text-xs uppercase tracking-wider text-amber-300 font-bold">Nomor WhatsApp Resmi</span>
-                <span class="block text-2xl font-extrabold tracking-wide text-white mt-0.5">0831-2097-7383</span>
+                <span class="block text-xs uppercase tracking-wider text-amber-300 font-bold">Nomor WhatsApp / Telepon</span>
+                <span id="contactWaDisplay" class="block text-2xl font-extrabold tracking-wide text-white mt-0.5">0831-2097-7383</span>
               </div>
               <button id="btnCopyWa" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors shrink-0">
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
@@ -301,13 +301,13 @@
               </div>
               <div class="flex items-start gap-2.5">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 mt-0.5 shrink-0"></i>
-                <span>Pembayaran mudah via Tunai atau QRIS A/n Asep Saepudin.</span>
+                <span>Pembayaran mudah via Tunai atau QRIS A/n <span id="contactQrisOwner">Asep Saepudin</span>.</span>
               </div>
             </div>
           </div>
 
           <div class="relative z-10 mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center gap-3">
-            <a href="https://wa.me/6283120977383?text=Halo%20Warung%20Makan%20Sarapan%20Pagi%2C%20saya%20mau%20pesan%20sarapan." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-pandan hover:bg-green-600 text-white font-extrabold text-sm shadow transition-colors">
+            <a id="contactWaLink" href="https://wa.me/6283120977383?text=Halo%20Warung%20Makan%20Sarapan%20Pagi%2C%20saya%20mau%20pesan%20sarapan." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-pandan hover:bg-green-600 text-white font-extrabold text-sm shadow transition-colors">
               <i data-lucide="send" class="w-4 h-4"></i>
               Chat WhatsApp Sekarang
             </a>
@@ -325,9 +325,9 @@
         <p class="text-xs text-stone-500 mt-0.5">Terima Kasih, Semoga Menjadi Langganan...!!!</p>
       </div>
       <div class="text-xs text-stone-500">
-        <span>WA Pesanan: <strong class="text-espresso">0831-2097-7383</strong></span>
+        <span>WA Pesanan: <strong id="footerWaDisplay" class="text-espresso">0831-2097-7383</strong></span>
         <span class="mx-2">&bull;</span>
-        <span>QRIS A/n <strong class="text-espresso">Asep Saepudin</strong></span>
+        <span>QRIS A/n <strong id="footerQrisOwner" class="text-espresso">Asep Saepudin</strong></span>
       </div>
     </div>
   </footer>
@@ -365,12 +365,10 @@
       </div>
 
       <div class="flex-1 overflow-y-auto p-5 space-y-5">
-        <!-- Cart Items -->
         <div id="cartItemsList" class="space-y-3">
           <!-- Rendered by JS -->
         </div>
 
-        <!-- Checkout Form -->
         <form id="checkoutForm" class="hidden space-y-3.5 pt-4 border-t border-amber-200">
           <h3 class="font-extrabold text-sm text-espresso flex items-center gap-1.5">
             <i data-lucide="clipboard-list" class="w-4 h-4 text-amber-600"></i>
@@ -409,7 +407,7 @@
             <label class="block text-xs font-bold text-stone-700 mb-1">Metode Pembayaran</label>
             <div class="grid grid-cols-2 gap-2">
               <label class="cursor-pointer">
-                <input type="radio" name="paymentMethod" value="QRIS (A/n Asep Saepudin)" checked class="peer sr-only" />
+                <input id="checkoutQrisRadio" type="radio" name="paymentMethod" value="QRIS (A/n Asep Saepudin)" checked class="peer sr-only" />
                 <div class="px-3 py-2.5 rounded-xl border border-stone-200 text-xs font-bold text-stone-600 peer-checked:bg-green-50 peer-checked:border-pandan peer-checked:text-pandan transition-colors flex items-center gap-1.5">
                   <i data-lucide="qr-code" class="w-4 h-4 shrink-0"></i>
                   <span>QRIS</span>
@@ -427,7 +425,6 @@
         </form>
       </div>
 
-      <!-- Cart Footer -->
       <div id="cartDrawerFooter" class="hidden p-5 border-t border-amber-200 bg-cream space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-sm font-semibold text-stone-600">Total Pembayaran</span>
@@ -469,7 +466,7 @@
       <div id="receiptPrintArea" class="p-5 overflow-y-auto space-y-4 text-sm">
         <div class="text-center border-b border-dashed border-stone-300 pb-3">
           <p class="font-extrabold text-base text-espresso">Warung Makan Sarapan Pagi</p>
-          <p class="text-xs text-stone-500">WA: 0831-2097-7383 &bull; QRIS A/n Asep Saepudin</p>
+          <p id="receiptStoreContact" class="text-xs text-stone-500">WA: 0831-2097-7383 &bull; QRIS A/n Asep Saepudin</p>
           <p id="receiptMeta" class="text-xs text-stone-500 mt-1"></p>
         </div>
         <div id="receiptCustomerInfo" class="text-xs space-y-1 bg-cream p-3 rounded-xl border border-amber-200/70"></div>
@@ -522,53 +519,299 @@
     </div>
   </div>
 
-  <!-- Owner Manage Modal -->
-  <div id="manageModalOverlay" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-amber-200 overflow-hidden max-h-[88vh] flex flex-col">
+  <!-- Admin Login Password Modal -->
+  <div id="adminLoginModalOverlay" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl border border-amber-200 overflow-hidden">
       <div class="px-5 py-4 bg-espresso text-white flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <i data-lucide="store" class="w-5 h-5 text-amber-400"></i>
-          <h3 class="font-extrabold text-base">Kelola Warung Makan Sarapan Pagi</h3>
+          <i data-lucide="lock" class="w-5 h-5 text-amber-400"></i>
+          <h3 class="font-extrabold text-base">Login Admin Warung</h3>
         </div>
-        <button id="btnCloseManage" type="button" class="p-1.5 rounded-xl hover:bg-white/15 transition-colors" aria-label="Tutup Pengaturan">
+        <button id="btnCloseAdminLogin" type="button" class="p-1.5 rounded-xl hover:bg-white/15 transition-colors" aria-label="Tutup Login">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-
-      <div class="p-5 overflow-y-auto space-y-6 flex-1">
-        <!-- Stok Menu -->
-        <div>
-          <h4 class="text-sm font-extrabold text-espresso mb-1">Ketersediaan Menu Hari Ini</h4>
-          <p class="text-xs text-stone-500 mb-3">Tandai menu yang sedang habis agar pelanggan tidak memesan.</p>
-          <div id="manageMenuList" class="space-y-2">
-            <!-- Rendered by JS -->
-          </div>
+      <form id="adminLoginForm" class="p-5 space-y-4">
+        <div id="loginLocationBadge" class="px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 bg-amber-50 text-amber-900 border border-amber-200">
+          <i data-lucide="map-pin" class="w-4 h-4 shrink-0 text-amber-700"></i>
+          <span id="loginLocationText">Kunci lokasi belum diaktifkan</span>
         </div>
 
-        <!-- Upload QRIS -->
-        <div class="pt-4 border-t border-stone-200">
-          <h4 class="text-sm font-extrabold text-espresso mb-1">Gambar QRIS (A/n Asep Saepudin)</h4>
-          <p class="text-xs text-stone-500 mb-3">Unggah foto/gambar QRIS asli warung agar pelanggan bisa langsung scan dari website.</p>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <label for="inputQrisFile" class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors">
-              <i data-lucide="image-plus" class="w-4 h-4"></i>
-              Pilih Gambar QRIS
-            </label>
-            <input id="inputQrisFile" type="file" accept="image/*" class="hidden" />
-            <button id="btnRemoveQris" type="button" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-chili text-xs font-bold transition-colors">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              Hapus Gambar
+        <div>
+          <label for="inputLoginPassword" class="block text-xs font-bold text-stone-700 mb-1">Password Admin</label>
+          <div class="relative">
+            <input id="inputLoginPassword" type="password" autocomplete="current-password" required placeholder="Masukkan password admin..." class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            <button id="btnToggleLoginPass" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-espresso" aria-label="Tampilkan Password">
+              <i data-lucide="eye" class="w-4 h-4"></i>
             </button>
           </div>
+          <p id="loginDefaultHint" class="text-[11px] text-stone-500 mt-1.5">Password awal: <strong class="text-espresso">admin123</strong> (ubah di tab Keamanan).</p>
+          <p id="loginErrorMsg" class="hidden text-xs font-bold text-chili mt-1.5"></p>
         </div>
 
-        <!-- Info Jam Buka / Lokasi -->
-        <div class="pt-4 border-t border-stone-200">
-          <label for="inputStoreNote" class="block text-sm font-extrabold text-espresso mb-1">Info Jam Buka / Alamat Warung (Opsional)</label>
-          <p class="text-xs text-stone-500 mb-2">Ditampilkan pada banner atas agar pelanggan mudah menemukan warung.</p>
-          <div class="flex gap-2">
-            <input id="inputStoreNote" type="text" placeholder="Contoh: Buka 06.00 - 11.00 WIB • Depan Toko Sembako" class="flex-1 px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
-            <button id="btnSaveStoreNote" type="button" class="px-4 py-2 rounded-xl bg-pandan hover:bg-green-800 text-white text-xs font-bold transition-colors shrink-0">Simpan</button>
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-pandan hover:bg-green-800 text-white font-extrabold text-sm shadow transition-colors">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          Masuk Panel Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div id="manageModalOverlay" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-amber-200 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 bg-espresso text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-amber-500 text-espresso flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </div>
+          <div class="truncate">
+            <h3 class="font-extrabold text-base leading-tight truncate">Panel Admin Warung</h3>
+            <p class="text-[11px] text-amber-200/90 truncate">Kelola Menu, Kontak, QRIS &amp; Keamanan Lokasi</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnAdminLogout" type="button" title="Keluar Admin" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold text-amber-200 transition-colors">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Keluar</span>
+          </button>
+          <button id="btnCloseManage" type="button" class="p-1.5 rounded-xl hover:bg-white/15 transition-colors" aria-label="Tutup Panel Admin">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div id="adminTabBar" class="px-5 pt-3 bg-cream border-b border-amber-200 flex items-center gap-2 overflow-x-auto">
+        <button type="button" data-admin-tab="menu" class="admin-tab-btn px-3 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-amber-600 text-espresso whitespace-nowrap inline-flex items-center gap-1.5">
+          <i data-lucide="utensils-crossed" class="w-4 h-4"></i>
+          Menu
+        </button>
+        <button type="button" data-admin-tab="kontak" class="admin-tab-btn px-3 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-stone-500 hover:text-espresso whitespace-nowrap inline-flex items-center gap-1.5">
+          <i data-lucide="phone" class="w-4 h-4"></i>
+          Kontak
+        </button>
+        <button type="button" data-admin-tab="qris" class="admin-tab-btn px-3 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-stone-500 hover:text-espresso whitespace-nowrap inline-flex items-center gap-1.5">
+          <i data-lucide="qr-code" class="w-4 h-4"></i>
+          QRIS
+        </button>
+        <button type="button" data-admin-tab="keamanan" class="admin-tab-btn px-3 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-stone-500 hover:text-espresso whitespace-nowrap inline-flex items-center gap-1.5">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i>
+          Keamanan
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-5">
+        <!-- TAB 1: MENU & TAMBAH MENU -->
+        <div id="adminTabMenu" class="space-y-6">
+          <div class="p-4 sm:p-5 rounded-2xl bg-cream border border-amber-200 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h4 id="adminMenuFormTitle" class="text-sm font-extrabold text-espresso flex items-center gap-1.5">
+                <i data-lucide="plus-circle" class="w-4 h-4 text-pandan"></i>
+                Tambah Menu Baru
+              </h4>
+              <button id="btnCancelEditMenu" type="button" class="hidden text-xs font-bold text-stone-500 hover:text-espresso">Batal Edit</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="inputNewMenuName" class="block text-xs font-bold text-stone-700 mb-1">Nama Menu <span class="text-chili">*</span></label>
+                <input id="inputNewMenuName" type="text" placeholder="Contoh: Nasi Uduk / Teh Manis Hangat" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+              <div>
+                <label for="inputNewMenuPrice" class="block text-xs font-bold text-stone-700 mb-1">Harga (Rp) <span class="text-chili">*</span></label>
+                <input id="inputNewMenuPrice" type="number" min="500" step="500" placeholder="Contoh: 10000" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+              <div>
+                <label for="inputNewMenuCategory" class="block text-xs font-bold text-stone-700 mb-1">Kategori</label>
+                <select id="inputNewMenuCategory" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                  <option value="utama">Menu Utama</option>
+                  <option value="tambahan">Lauk Tambahan</option>
+                </select>
+              </div>
+              <div>
+                <label for="inputNewMenuBadge" class="block text-xs font-bold text-stone-700 mb-1">Label / Badge (Opsional)</label>
+                <input id="inputNewMenuBadge" type="text" placeholder="Contoh: Baru, Favorit, Pedas" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+            </div>
+
+            <div>
+              <label for="inputNewMenuDesc" class="block text-xs font-bold text-stone-700 mb-1">Deskripsi Singkat</label>
+              <textarea id="inputNewMenuDesc" rows="2" placeholder="Contoh: Disajikan hangat dengan kerupuk dan sambal pilihan..." class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="flex items-center gap-2.5">
+                <label for="inputNewMenuImage" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 border border-amber-300 text-espresso text-xs font-bold transition-colors">
+                  <i data-lucide="camera" class="w-3.5 h-3.5 text-amber-700"></i>
+                  Unggah Foto Menu
+                </label>
+                <input id="inputNewMenuImage" type="file" accept="image/*" class="hidden" />
+                <span id="newMenuImageStatus" class="text-xs text-stone-500">Opsional</span>
+              </div>
+
+              <button id="btnSaveMenu" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-pandan hover:bg-green-800 text-white text-xs font-extrabold shadow-xs transition-colors">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                <span id="btnSaveMenuLabel">Tambahkan Menu</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h4 class="text-sm font-extrabold text-espresso">Daftar Menu Aktif (<span id="adminMenuCount">7</span>)</h4>
+                <p class="text-xs text-stone-500">Atur stok habis/tersedia, ubah harga/detail, atau hapus menu.</p>
+              </div>
+              <button id="btnResetDefaultMenus" type="button" class="text-xs font-bold text-amber-800 hover:underline shrink-0">Reset Menu Awal</button>
+            </div>
+            <div id="manageMenuList" class="space-y-2">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: KONTAK TELEPON & INFO WARUNG -->
+        <div id="adminTabKontak" class="hidden space-y-5">
+          <div class="p-4 sm:p-5 rounded-2xl bg-cream border border-amber-200 space-y-3">
+            <h4 class="text-sm font-extrabold text-espresso flex items-center gap-1.5">
+              <i data-lucide="phone-call" class="w-4 h-4 text-pandan"></i>
+              Ganti Nomor Telepon / WhatsApp Pemesanan
+            </h4>
+            <p class="text-xs text-stone-600">Semua tombol WhatsApp, link pesanan, dan struk otomatis mengikuti nomor yang disimpan di sini.</p>
+            <div>
+              <label for="inputAdminPhone" class="block text-xs font-bold text-stone-700 mb-1">Nomor Telepon / WhatsApp</label>
+              <input id="inputAdminPhone" type="tel" placeholder="Contoh: 0831-2097-7383" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            </div>
+            <button id="btnSaveAdminPhone" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-pandan hover:bg-green-800 text-white text-xs font-extrabold transition-colors">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              Simpan Nomor Kontak
+            </button>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-cream border border-amber-200 space-y-3">
+            <label for="inputStoreNote" class="block text-sm font-extrabold text-espresso">Info Jam Buka / Alamat Warung (Opsional)</label>
+            <p class="text-xs text-stone-600">Ditampilkan pada banner atas agar pelanggan mudah mengetahui jam buka dan lokasi warung.</p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="inputStoreNote" type="text" placeholder="Contoh: Buka 06.00 - 11.00 WIB • Depan Toko Sembako" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              <button id="btnSaveStoreNote" type="button" class="px-4 py-2.5 rounded-xl bg-espresso hover:bg-stone-800 text-white text-xs font-bold transition-colors shrink-0">Simpan Info</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PENGATURAN QRIS -->
+        <div id="adminTabQris" class="hidden space-y-5">
+          <div class="p-4 sm:p-5 rounded-2xl bg-cream border border-amber-200 space-y-3">
+            <h4 class="text-sm font-extrabold text-espresso flex items-center gap-1.5">
+              <i data-lucide="user-check" class="w-4 h-4 text-amber-700"></i>
+              Nama Pemilik Rekening / QRIS (A/n)
+            </h4>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="inputAdminQrisOwner" type="text" placeholder="Contoh: Asep Saepudin" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              <button id="btnSaveQrisOwner" type="button" class="px-4 py-2.5 rounded-xl bg-pandan hover:bg-green-800 text-white text-xs font-extrabold transition-colors shrink-0">Simpan Nama QRIS</button>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-cream border border-amber-200 space-y-3">
+            <h4 class="text-sm font-extrabold text-espresso flex items-center gap-1.5">
+              <i data-lucide="qr-code" class="w-4 h-4 text-chili"></i>
+              Gambar Kode QRIS Warung
+            </h4>
+            <p class="text-xs text-stone-600">Unggah gambar QRIS asli agar pelanggan dapat langsung scan saat memesan.</p>
+
+            <div id="adminQrisPreviewBox" class="p-4 rounded-xl bg-white border border-amber-200 flex flex-col items-center justify-center text-center">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <label for="inputQrisFile" class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition-colors">
+                <i data-lucide="image-plus" class="w-4 h-4"></i>
+                Unggah / Ganti Gambar QRIS
+              </label>
+              <input id="inputQrisFile" type="file" accept="image/*" class="hidden" />
+              <button id="btnRemoveQris" type="button" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-chili text-xs font-bold transition-colors">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                Hapus Gambar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: KEAMANAN LOKASI (GEOFENCE) & PASSWORD -->
+        <div id="adminTabKeamanan" class="hidden space-y-5">
+          <!-- Kunci Lokasi Geofence -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-cream border border-amber-200 space-y-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h4 class="text-sm font-extrabold text-espresso flex items-center gap-1.5">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-chili"></i>
+                  Kunci Lokasi Menu Admin (Geofence GPS)
+                </h4>
+                <p class="text-xs text-stone-600 mt-0.5">Jika diaktifkan, tombol <strong>Admin</strong> hanya muncul saat website dibuka di dalam radius area warung yang ditentukan.</p>
+              </div>
+              <label class="inline-flex items-center cursor-pointer shrink-0">
+                <input id="toggleGeofence" type="checkbox" class="sr-only peer" />
+                <div class="w-11 h-6 bg-stone-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-pandan relative"></div>
+              </label>
+            </div>
+
+            <div id="adminGeoStatusBox" class="p-3 rounded-xl bg-white border border-amber-200 text-xs text-stone-700 flex items-center justify-between gap-2">
+              <span id="adminGeoStatusText">Status lokasi: Belum dicek</span>
+              <button id="btnTestGeoNow" type="button" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold shrink-0">Cek GPS</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label for="inputGeoLat" class="block text-xs font-bold text-stone-700 mb-1">Latitude (Lintang)</label>
+                <input id="inputGeoLat" type="number" step="any" placeholder="-6.631234" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+              <div>
+                <label for="inputGeoLng" class="block text-xs font-bold text-stone-700 mb-1">Longitude (Bujur)</label>
+                <input id="inputGeoLng" type="number" step="any" placeholder="107.401234" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+              <div>
+                <label for="inputGeoRadius" class="block text-xs font-bold text-stone-700 mb-1">Radius Area (Meter)</label>
+                <input id="inputGeoRadius" type="number" min="10" max="50000" step="10" placeholder="100" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button id="btnUseCurrentLocation" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition-colors">
+                <i data-lucide="locate-fixed" class="w-4 h-4"></i>
+                Gunakan Lokasi Saya Saat Ini
+              </button>
+              <button id="btnSaveGeoSettings" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-pandan hover:bg-green-800 text-white text-xs font-extrabold transition-colors">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                Simpan Area Lokasi
+              </button>
+            </div>
+            <p class="text-[11px] text-stone-500">Tips akses darurat: jika tombol Admin tersembunyi karena GPS tidak terbaca, ketuk logo <strong>Warung Makan Sarapan Pagi</strong> di pojok kiri atas sebanyak <strong>5 kali cepat</strong> untuk membuka login darurat.</p>
+          </div>
+
+          <!-- Ganti Password Login Admin -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-cream border border-amber-200 space-y-3">
+            <h4 class="text-sm font-extrabold text-espresso flex items-center gap-1.5">
+              <i data-lucide="key-round" class="w-4 h-4 text-amber-700"></i>
+              Ganti Password Login Admin
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label for="inputOldPass" class="block text-xs font-bold text-stone-700 mb-1">Password Lama</label>
+                <input id="inputOldPass" type="password" placeholder="Password saat ini" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+              <div>
+                <label for="inputNewPass" class="block text-xs font-bold text-stone-700 mb-1">Password Baru</label>
+                <input id="inputNewPass" type="password" placeholder="Minimal 4 karakter" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+              <div>
+                <label for="inputConfirmPass" class="block text-xs font-bold text-stone-700 mb-1">Ulangi Password</label>
+                <input id="inputConfirmPass" type="password" placeholder="Konfirmasi baru" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+              </div>
+            </div>
+            <button id="btnSaveAdminPassword" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-espresso hover:bg-stone-800 text-white text-xs font-extrabold transition-colors">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+              Perbarui Password Admin
+            </button>
           </div>
         </div>
       </div>
@@ -580,12 +823,14 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'wmsp_state_v1';
-      const WA_NUMBER = '6283120977383';
-      const WA_DISPLAY = '0831-2097-7383';
-      const QRIS_OWNER = 'Asep Saepudin';
+      const STORAGE_KEY = 'wmsp_state_v2';
+      const LEGACY_STORAGE_KEY = 'wmsp_state_v1';
 
-      const MENU_ITEMS = [
+      const DEFAULT_PHONE = '0831-2097-7383';
+      const DEFAULT_QRIS_OWNER = 'Asep Saepudin';
+      const DEFAULT_ADMIN_PASS = 'admin123';
+
+      const DEFAULT_MENU_ITEMS = [
         {
           id: 'bubur-ayam',
           name: 'Bubur Ayam',
@@ -673,44 +918,237 @@
       ];
 
       let state = {
+        menus: DEFAULT_MENU_ITEMS.map(function (m) { return Object.assign({}, m); }),
+        phoneDisplay: DEFAULT_PHONE,
+        qrisOwner: DEFAULT_QRIS_OWNER,
         cart: [],
         orders: [],
         soldOut: {},
         qrisImage: null,
         storeNote: '',
+        adminSecurity: {
+          password: DEFAULT_ADMIN_PASS,
+          geofenceEnabled: false,
+          lat: null,
+          lng: null,
+          radiusMeters: 100
+        },
+        // Runtime-only state (not persisted)
+        isAdminLoggedIn: false,
+        geoCheckStatus: 'idle', // idle | checking | inside | outside | denied | unsupported
+        lastDistanceMeters: null,
+        pendingAdminTab: 'menu',
         activeCategory: 'all',
         searchQuery: '',
+        activeAdminTab: 'menu',
+        editingMenuId: null,
+        pendingMenuImage: null,
         lastOrder: null
       };
 
+      function getWaDigits() {
+        const digits = String(state.phoneDisplay || DEFAULT_PHONE).replace(/\D/g, '');
+        if (!digits) return '6283120977383';
+        if (digits.startsWith('0')) return '62' + digits.slice(1);
+        if (digits.startsWith('62')) return digits;
+        return '62' + digits;
+      }
+
+      function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
+        const R = 6371000;
+        const toRad = function (deg) { return (deg * Math.PI) / 180; };
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return R * c;
+      }
+
+      function isAdminVisibleByGeo() {
+        const sec = state.adminSecurity;
+        if (!sec.geofenceEnabled) return true;
+        if (typeof sec.lat !== 'number' || typeof sec.lng !== 'number' || isNaN(sec.lat) || isNaN(sec.lng)) {
+          return true;
+        }
+        return state.geoCheckStatus === 'inside';
+      }
+
+      function updateAdminVisibility() {
+        const visible = isAdminVisibleByGeo();
+        const btnNavAdmin = document.getElementById('btnOpenManage');
+        const qrisAdminFooter = document.getElementById('qrisAdminFooter');
+        if (btnNavAdmin) {
+          btnNavAdmin.classList.toggle('hidden', !visible);
+        }
+        if (qrisAdminFooter) {
+          qrisAdminFooter.classList.toggle('hidden', !visible);
+        }
+        updateGeoStatusDisplays();
+      }
+
+      function updateGeoStatusDisplays() {
+        const sec = state.adminSecurity;
+        const adminGeoText = document.getElementById('adminGeoStatusText');
+        const loginLocText = document.getElementById('loginLocationText');
+        const loginLocBadge = document.getElementById('loginLocationBadge');
+
+        let msg = 'Kunci lokasi belum diaktifkan (Admin tampil di semua lokasi)';
+        let badgeCls = 'px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 bg-amber-50 text-amber-900 border border-amber-200';
+
+        if (sec.geofenceEnabled && typeof sec.lat === 'number' && typeof sec.lng === 'number') {
+          if (state.geoCheckStatus === 'checking') {
+            msg = 'Memeriksa lokasi GPS Anda...';
+          } else if (state.geoCheckStatus === 'inside') {
+            const dist = Math.round(state.lastDistanceMeters || 0);
+            msg = 'Di dalam area warung (' + dist + ' m dari titik warung, radius ' + sec.radiusMeters + ' m)';
+            badgeCls = 'px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 bg-green-50 text-pandan border border-green-200';
+          } else if (state.geoCheckStatus === 'outside') {
+            const dist = Math.round(state.lastDistanceMeters || 0);
+            msg = 'Di luar area warung (' + dist + ' m > radius ' + sec.radiusMeters + ' m) — Menu Admin disembunyikan';
+            badgeCls = 'px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 bg-red-50 text-chili border border-red-200';
+          } else if (state.geoCheckStatus === 'denied') {
+            msg = 'Izin lokasi ditolak / GPS mati — Menu Admin disembunyikan';
+            badgeCls = 'px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 bg-red-50 text-chili border border-red-200';
+          } else if (state.geoCheckStatus === 'unsupported') {
+            msg = 'Browser tidak mendukung GPS — Menu Admin disembunyikan';
+            badgeCls = 'px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 bg-red-50 text-chili border border-red-200';
+          } else {
+            msg = 'Kunci lokasi aktif (radius ' + sec.radiusMeters + ' m)';
+          }
+        }
+
+        if (adminGeoText) adminGeoText.textContent = msg;
+        if (loginLocText) loginLocText.textContent = msg;
+        if (loginLocBadge) loginLocBadge.className = badgeCls;
+      }
+
+      function checkGeofence(showFeedback) {
+        const sec = state.adminSecurity;
+        if (!sec.geofenceEnabled || typeof sec.lat !== 'number' || typeof sec.lng !== 'number' || isNaN(sec.lat) || isNaN(sec.lng)) {
+          state.geoCheckStatus = 'idle';
+          state.lastDistanceMeters = null;
+          updateAdminVisibility();
+          if (showFeedback) showToast('Kunci lokasi belum diaktifkan atau koordinat belum diisi.');
+          return;
+        }
+
+        if (!navigator.geolocation) {
+          state.geoCheckStatus = 'unsupported';
+          updateAdminVisibility();
+          if (showFeedback) showToast('Browser ini tidak mendukung fitur lokasi GPS.', 'error');
+          return;
+        }
+
+        state.geoCheckStatus = 'checking';
+        updateAdminVisibility();
+
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            const d = calculateDistanceMeters(pos.coords.latitude, pos.coords.longitude, sec.lat, sec.lng);
+            state.lastDistanceMeters = d;
+            if (d <= (Number(sec.radiusMeters) || 100)) {
+              state.geoCheckStatus = 'inside';
+              if (showFeedback) showToast('Lokasi terverifikasi di area warung (' + Math.round(d) + ' m).');
+            } else {
+              state.geoCheckStatus = 'outside';
+              if (showFeedback) showToast('Anda di luar area warung (' + Math.round(d) + ' m). Menu Admin disembunyikan.', 'error');
+            }
+            updateAdminVisibility();
+          },
+          function () {
+            state.geoCheckStatus = 'denied';
+            state.lastDistanceMeters = null;
+            updateAdminVisibility();
+            if (showFeedback) showToast('Gagal membaca GPS. Pastikan izin lokasi diaktifkan.', 'error');
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 }
+        );
+      }
+
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.menus) && parsed.menus.length > 0) {
+              state.menus = parsed.menus;
+            }
+            if (typeof parsed.phoneDisplay === 'string' && parsed.phoneDisplay.trim()) {
+              state.phoneDisplay = parsed.phoneDisplay.trim();
+            }
+            if (typeof parsed.qrisOwner === 'string' && parsed.qrisOwner.trim()) {
+              state.qrisOwner = parsed.qrisOwner.trim();
+            }
             if (Array.isArray(parsed.cart)) state.cart = parsed.cart;
             if (Array.isArray(parsed.orders)) state.orders = parsed.orders;
             if (parsed.soldOut && typeof parsed.soldOut === 'object') state.soldOut = parsed.soldOut;
             if (typeof parsed.qrisImage === 'string') state.qrisImage = parsed.qrisImage;
             if (typeof parsed.storeNote === 'string') state.storeNote = parsed.storeNote;
+            if (parsed.adminSecurity && typeof parsed.adminSecurity === 'object') {
+              const s = parsed.adminSecurity;
+              state.adminSecurity = {
+                password: (typeof s.password === 'string' && s.password.length >= 4) ? s.password : DEFAULT_ADMIN_PASS,
+                geofenceEnabled: Boolean(s.geofenceEnabled),
+                lat: typeof s.lat === 'number' && !isNaN(s.lat) ? s.lat : null,
+                lng: typeof s.lng === 'number' && !isNaN(s.lng) ? s.lng : null,
+                radiusMeters: Number(s.radiusMeters) > 0 ? Number(s.radiusMeters) : 100
+              };
+            }
           }
         } catch (e) {
-          // Storage unavailable in restricted environments
+          // Storage unavailable
         }
       }
 
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            menus: state.menus,
+            phoneDisplay: state.phoneDisplay,
+            qrisOwner: state.qrisOwner,
             cart: state.cart,
             orders: state.orders,
             soldOut: state.soldOut,
             qrisImage: state.qrisImage,
-            storeNote: state.storeNote
+            storeNote: state.storeNote,
+            adminSecurity: state.adminSecurity
           }));
         } catch (e) {
-          // Ignore storage quota or sandbox errors
+          showToast('Penyimpanan penuh, coba gambar berukuran lebih kecil.', 'error');
         }
+      }
+
+      function compressImageFile(file, maxWidth, callback) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            try {
+              const canvas = document.createElement('canvas');
+              let w = img.width;
+              let h = img.height;
+              if (w > maxWidth) {
+                h = Math.round(h * (maxWidth / w));
+                w = maxWidth;
+              }
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              callback(canvas.toDataURL('image/jpeg', 0.82));
+            } catch (err) {
+              callback(String(ev.target.result || ''));
+            }
+          };
+          img.onerror = function () {
+            callback(String(ev.target.result || ''));
+          };
+          img.src = String(ev.target.result || '');
+        };
+        reader.readAsDataURL(file);
       }
 
       function formatRupiah(amount) {
@@ -719,7 +1157,7 @@
       }
 
       function getMenuById(id) {
-        return MENU_ITEMS.find(function (m) { return m.id === id; });
+        return state.menus.find(function (m) { return m.id === id; });
       }
 
       function getCartEntry(id) {
@@ -753,7 +1191,7 @@
           setTimeout(function () {
             if (el.parentNode) el.parentNode.removeChild(el);
           }, 260);
-        }, 2400);
+        }, 2600);
       }
 
       function copyToClipboard(text, successMsg) {
@@ -823,13 +1261,11 @@
       function addComboToCart(comboId) {
         const combo = COMBOS.find(function (c) { return c.id === comboId; });
         if (!combo) return;
-        const unavailable = combo.itemIds.filter(function (id) { return state.soldOut[id]; });
-        if (unavailable.length > 0) {
-          const names = unavailable.map(function (id) {
-            const m = getMenuById(id);
-            return m ? m.name : id;
-          }).join(', ');
-          showToast('Maaf, ' + names + ' sedang habis.', 'error');
+        const missingOrOut = combo.itemIds.filter(function (id) {
+          return !getMenuById(id) || state.soldOut[id];
+        });
+        if (missingOrOut.length > 0) {
+          showToast('Sebagian menu pada paket ini sedang habis atau tidak tersedia.', 'error');
           return;
         }
         combo.itemIds.forEach(function (id) {
@@ -846,15 +1282,51 @@
           .replace(/"/g, '&quot;');
       }
 
-      function renderHeroNote() {
+      function renderStoreIdentity() {
+        const waDigits = getWaDigits();
+        const phone = state.phoneDisplay || DEFAULT_PHONE;
+        const qrisOwner = state.qrisOwner || DEFAULT_QRIS_OWNER;
+        const defaultMsg = encodeURIComponent('Halo Warung Makan Sarapan Pagi, saya ingin memesan sarapan.');
+
+        const heroWaLink = document.getElementById('heroWaLink');
+        const heroWaText = document.getElementById('heroWaText');
+        const heroQrisOwner = document.getElementById('heroQrisOwner');
+        const heroMinPrice = document.getElementById('heroMinPriceText');
+        const contactWaDisplay = document.getElementById('contactWaDisplay');
+        const contactWaLink = document.getElementById('contactWaLink');
+        const contactQrisOwner = document.getElementById('contactQrisOwner');
+        const qrisOwnerBadge = document.getElementById('qrisOwnerBadge');
+        const footerWaDisplay = document.getElementById('footerWaDisplay');
+        const footerQrisOwner = document.getElementById('footerQrisOwner');
+        const checkoutQrisRadio = document.getElementById('checkoutQrisRadio');
+        const catBtnAll = document.getElementById('catBtnAll');
+
+        if (heroWaLink) heroWaLink.href = 'https://wa.me/' + waDigits + '?text=' + defaultMsg;
+        if (heroWaText) heroWaText.textContent = phone;
+        if (heroQrisOwner) heroQrisOwner.textContent = qrisOwner;
+        if (contactWaDisplay) contactWaDisplay.textContent = phone;
+        if (contactWaLink) contactWaLink.href = 'https://wa.me/' + waDigits + '?text=' + defaultMsg;
+        if (contactQrisOwner) contactQrisOwner.textContent = qrisOwner;
+        if (qrisOwnerBadge) qrisOwnerBadge.textContent = 'A/n : ' + qrisOwner;
+        if (footerWaDisplay) footerWaDisplay.textContent = phone;
+        if (footerQrisOwner) footerQrisOwner.textContent = qrisOwner;
+        if (checkoutQrisRadio) checkoutQrisRadio.value = 'QRIS (A/n ' + qrisOwner + ')';
+        if (catBtnAll) catBtnAll.textContent = 'Semua (' + state.menus.length + ')';
+
+        if (heroMinPrice && state.menus.length > 0) {
+          const minPrice = Math.min.apply(null, state.menus.map(function (m) { return Number(m.price) || 0; }));
+          heroMinPrice.textContent = 'Harga mulai ' + formatRupiah(minPrice);
+        }
+
         const wrap = document.getElementById('heroStoreNoteWrap');
         const txt = document.getElementById('heroStoreNoteText');
-        if (!wrap || !txt) return;
-        if (state.storeNote && state.storeNote.trim()) {
-          txt.textContent = state.storeNote.trim();
-          wrap.classList.remove('hidden');
-        } else {
-          wrap.classList.add('hidden');
+        if (wrap && txt) {
+          if (state.storeNote && state.storeNote.trim()) {
+            txt.textContent = state.storeNote.trim();
+            wrap.classList.remove('hidden');
+          } else {
+            wrap.classList.add('hidden');
+          }
         }
       }
 
@@ -864,9 +1336,9 @@
         if (!grid || !empty) return;
 
         const q = state.searchQuery.trim().toLowerCase();
-        const filtered = MENU_ITEMS.filter(function (item) {
+        const filtered = state.menus.filter(function (item) {
           const matchCat = state.activeCategory === 'all' || item.category === state.activeCategory;
-          const matchSearch = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+          const matchSearch = !q || item.name.toLowerCase().includes(q) || (item.desc || '').toLowerCase().includes(q);
           return matchCat && matchSearch;
         });
 
@@ -886,30 +1358,36 @@
             } else if (qty > 0) {
               actionHtml =
                 '<div class="inline-flex items-center gap-1.5 bg-green-50 border border-pandan/30 rounded-xl p-1">' +
-                '  <button type="button" data-action="dec" data-id="' + item.id + '" class="w-7 h-7 rounded-lg bg-white hover:bg-green-100 text-pandan font-extrabold flex items-center justify-center shadow-xs transition-colors" aria-label="Kurangi">-</button>' +
+                '  <button type="button" data-action="dec" data-id="' + escapeHtml(item.id) + '" class="w-7 h-7 rounded-lg bg-white hover:bg-green-100 text-pandan font-extrabold flex items-center justify-center shadow-xs transition-colors" aria-label="Kurangi">-</button>' +
                 '  <span class="min-w-[22px] text-center text-sm font-extrabold text-espresso">' + qty + '</span>' +
-                '  <button type="button" data-action="inc" data-id="' + item.id + '" class="w-7 h-7 rounded-lg bg-pandan hover:bg-green-800 text-white font-extrabold flex items-center justify-center shadow-xs transition-colors" aria-label="Tambah">+</button>' +
+                '  <button type="button" data-action="inc" data-id="' + escapeHtml(item.id) + '" class="w-7 h-7 rounded-lg bg-pandan hover:bg-green-800 text-white font-extrabold flex items-center justify-center shadow-xs transition-colors" aria-label="Tambah">+</button>' +
                 '</div>';
             } else {
               actionHtml =
-                '<button type="button" data-action="add" data-id="' + item.id + '" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs transition-colors">' +
+                '<button type="button" data-action="add" data-id="' + escapeHtml(item.id) + '" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs transition-colors">' +
                 '  <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah' +
                 '</button>';
             }
 
+            const imageHtml = item.image
+              ? '<img src="' + item.image + '" alt="' + escapeHtml(item.name) + '" class="w-full h-full object-cover ' + (isSoldOut ? 'grayscale' : '') + '" />'
+              : '<div class="w-full h-full bg-gradient-to-br from-amber-100 via-orange-100 to-amber-200 flex flex-col items-center justify-center text-amber-800/70"><i data-lucide="utensils" class="w-12 h-12 mb-1"></i><span class="text-xs font-bold">' + escapeHtml(item.name) + '</span></div>';
+
+            const badgeLabel = item.badge || (item.category === 'utama' ? 'Menu Utama' : 'Lauk Tambahan');
+
             return (
               '<article class="menu-card bg-white rounded-2xl overflow-hidden border border-amber-200/80 flex flex-col ' + (isSoldOut ? 'opacity-75' : '') + '">' +
               '  <div class="relative aspect-[4/3] bg-amber-100 overflow-hidden">' +
-              '    <img src="' + item.image + '" alt="' + escapeHtml(item.name) + '" class="w-full h-full object-cover ' + (isSoldOut ? 'grayscale' : '') + '" />' +
+                   imageHtml +
               '    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold shadow-sm ' + (item.category === 'utama' ? 'bg-amber-400 text-espresso' : 'bg-espresso text-amber-300') + '">' +
-                     escapeHtml(item.badge) +
+                     escapeHtml(badgeLabel) +
               '    </span>' +
               (isSoldOut ? '<div class="absolute inset-0 bg-stone-900/45 flex items-center justify-center"><span class="px-3 py-1 rounded-full bg-chili text-white text-xs font-extrabold uppercase tracking-wider">Habis</span></div>' : '') +
               '  </div>' +
               '  <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">' +
               '    <div>' +
               '      <h3 class="font-extrabold text-lg text-espresso">' + escapeHtml(item.name) + '</h3>' +
-              '      <p class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">' + escapeHtml(item.desc) + '</p>' +
+              '      <p class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed">' + escapeHtml(item.desc || 'Menu segar pilihan Warung Makan Sarapan Pagi.') + '</p>' +
               '    </div>' +
               '    <div class="pt-3 border-t border-amber-100 flex items-center justify-between gap-2">' +
               '      <div>' +
@@ -924,7 +1402,6 @@
           }).join('');
         }
 
-        // Update filter button styles
         document.querySelectorAll('.cat-btn').forEach(function (btn) {
           const isActive = btn.getAttribute('data-cat') === state.activeCategory;
           if (isActive) {
@@ -938,7 +1415,10 @@
       function renderCombos() {
         const grid = document.getElementById('comboGrid');
         if (!grid) return;
-        grid.innerHTML = COMBOS.map(function (combo) {
+        const validCombos = COMBOS.filter(function (combo) {
+          return combo.itemIds.every(function (id) { return Boolean(getMenuById(id)); });
+        });
+        grid.innerHTML = validCombos.map(function (combo) {
           const total = combo.itemIds.reduce(function (sum, id) {
             const m = getMenuById(id);
             return sum + (m ? m.price : 0);
@@ -965,21 +1445,22 @@
 
       function renderQrisSection() {
         const container = document.getElementById('qrisPreviewContainer');
+        const adminBox = document.getElementById('adminQrisPreviewBox');
         const removeBtn = document.getElementById('btnRemoveQris');
-        if (!container) return;
 
-        if (state.qrisImage) {
-          container.innerHTML =
-            '<img src="' + state.qrisImage + '" alt="QRIS Warung Makan Sarapan Pagi A/n Asep Saepudin" class="max-w-[220px] w-full h-auto rounded-xl border border-amber-200 shadow-sm bg-white p-2" />';
-          if (removeBtn) removeBtn.classList.remove('hidden');
-        } else {
-          container.innerHTML =
-            '<div class="w-36 h-36 rounded-2xl bg-white border border-amber-200 shadow-xs flex flex-col items-center justify-center p-3 text-center">' +
+        const qrisHtml = state.qrisImage
+          ? '<img src="' + state.qrisImage + '" alt="QRIS Warung Makan Sarapan Pagi A/n ' + escapeHtml(state.qrisOwner) + '" class="max-w-[220px] w-full h-auto rounded-xl border border-amber-200 shadow-sm bg-white p-2" />'
+          : '<div class="w-36 h-36 rounded-2xl bg-white border border-amber-200 shadow-xs flex flex-col items-center justify-center p-3 text-center">' +
             '  <i data-lucide="qr-code" class="w-16 h-16 text-espresso/80"></i>' +
             '  <span class="text-[11px] font-bold text-stone-500 mt-1">QRIS Siap Diunggah</span>' +
             '</div>' +
-            '<p class="text-xs text-stone-500 mt-2.5 max-w-xs">Klik tombol <strong>Unggah Gambar QRIS</strong> di bawah untuk menampilkan kode QRIS asli warung Anda.</p>';
-          if (removeBtn) removeBtn.classList.add('hidden');
+            '<p class="text-xs text-stone-500 mt-2.5 max-w-xs">Pemilik warung dapat mengunggah gambar QRIS asli lewat Panel Admin.</p>';
+
+        if (container) container.innerHTML = qrisHtml;
+        if (adminBox) adminBox.innerHTML = qrisHtml;
+        if (removeBtn) {
+          if (state.qrisImage) removeBtn.classList.remove('hidden');
+          else removeBtn.classList.add('hidden');
         }
       }
 
@@ -1011,7 +1492,8 @@
 
         if (!itemsList || !form || !footer) return;
 
-        if (state.cart.length === 0) {
+        const activeCart = state.cart.filter(function (e) { return Boolean(getMenuById(e.id)); });
+        if (activeCart.length === 0) {
           form.classList.add('hidden');
           footer.classList.add('hidden');
           itemsList.innerHTML =
@@ -1025,27 +1507,30 @@
         } else {
           form.classList.remove('hidden');
           footer.classList.remove('hidden');
-          itemsList.innerHTML = state.cart.map(function (entry) {
+          itemsList.innerHTML = activeCart.map(function (entry) {
             const item = getMenuById(entry.id);
-            if (!item) return '';
             const lineTotal = item.price * entry.qty;
+            const thumb = item.image
+              ? '<img src="' + item.image + '" alt="' + escapeHtml(item.name) + '" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-amber-200" />'
+              : '<div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 border border-amber-200"><i data-lucide="utensils" class="w-5 h-5"></i></div>';
+
             return (
               '<div class="p-3.5 rounded-2xl bg-cream border border-amber-200/80 space-y-2.5">' +
               '  <div class="flex items-start justify-between gap-3">' +
               '    <div class="flex items-center gap-3 min-w-0">' +
-              '      <img src="' + item.image + '" alt="' + escapeHtml(item.name) + '" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-amber-200" />' +
+                     thumb +
               '      <div class="min-w-0">' +
               '        <p class="font-extrabold text-sm text-espresso truncate">' + escapeHtml(item.name) + '</p>' +
               '        <p class="text-xs text-stone-500">' + formatRupiah(item.price) + ' &times; ' + entry.qty + ' = <strong class="text-pandan">' + formatRupiah(lineTotal) + '</strong></p>' +
               '      </div>' +
               '    </div>' +
               '    <div class="inline-flex items-center gap-1 shrink-0">' +
-              '      <button type="button" data-cart-action="dec" data-id="' + item.id + '" class="w-7 h-7 rounded-lg bg-white border border-amber-200 hover:bg-amber-100 text-espresso font-bold flex items-center justify-center">-</button>' +
+              '      <button type="button" data-cart-action="dec" data-id="' + escapeHtml(item.id) + '" class="w-7 h-7 rounded-lg bg-white border border-amber-200 hover:bg-amber-100 text-espresso font-bold flex items-center justify-center">-</button>' +
               '      <span class="min-w-[20px] text-center text-xs font-extrabold">' + entry.qty + '</span>' +
-              '      <button type="button" data-cart-action="inc" data-id="' + item.id + '" class="w-7 h-7 rounded-lg bg-pandan hover:bg-green-800 text-white font-bold flex items-center justify-center">+</button>' +
+              '      <button type="button" data-cart-action="inc" data-id="' + escapeHtml(item.id) + '" class="w-7 h-7 rounded-lg bg-pandan hover:bg-green-800 text-white font-bold flex items-center justify-center">+</button>' +
               '    </div>' +
               '  </div>' +
-              '  <input type="text" data-cart-note="' + item.id + '" value="' + escapeHtml(entry.note || '') + '" placeholder="Catatan (mis. tanpa kacang, kuah dipisah)..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-amber-200/80 text-xs text-espresso placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-amber-400" />' +
+              '  <input type="text" data-cart-note="' + escapeHtml(item.id) + '" value="' + escapeHtml(entry.note || '') + '" placeholder="Catatan (mis. tanpa kacang, kuah dipisah)..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-amber-200/80 text-xs text-espresso placeholder:text-stone-400 focus:outline-none focus:ring-1 focus:ring-amber-400" />' +
               '</div>'
             );
           }).join('');
@@ -1107,23 +1592,129 @@
         }
       }
 
+      function switchAdminTab(tabName) {
+        state.activeAdminTab = tabName;
+        const tabMenu = document.getElementById('adminTabMenu');
+        const tabKontak = document.getElementById('adminTabKontak');
+        const tabQris = document.getElementById('adminTabQris');
+        const tabKeamanan = document.getElementById('adminTabKeamanan');
+
+        if (tabMenu) tabMenu.classList.toggle('hidden', tabName !== 'menu');
+        if (tabKontak) tabKontak.classList.toggle('hidden', tabName !== 'kontak');
+        if (tabQris) tabQris.classList.toggle('hidden', tabName !== 'qris');
+        if (tabKeamanan) tabKeamanan.classList.toggle('hidden', tabName !== 'keamanan');
+
+        document.querySelectorAll('.admin-tab-btn').forEach(function (btn) {
+          const isAct = btn.getAttribute('data-admin-tab') === tabName;
+          if (isAct) {
+            btn.className = 'admin-tab-btn px-3 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-amber-600 text-espresso whitespace-nowrap inline-flex items-center gap-1.5';
+          } else {
+            btn.className = 'admin-tab-btn px-3 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-stone-500 hover:text-espresso whitespace-nowrap inline-flex items-center gap-1.5';
+          }
+        });
+      }
+
+      function resetMenuForm() {
+        state.editingMenuId = null;
+        state.pendingMenuImage = null;
+        const title = document.getElementById('adminMenuFormTitle');
+        const cancelBtn = document.getElementById('btnCancelEditMenu');
+        const saveLabel = document.getElementById('btnSaveMenuLabel');
+        const nameInp = document.getElementById('inputNewMenuName');
+        const priceInp = document.getElementById('inputNewMenuPrice');
+        const catInp = document.getElementById('inputNewMenuCategory');
+        const badgeInp = document.getElementById('inputNewMenuBadge');
+        const descInp = document.getElementById('inputNewMenuDesc');
+        const imgInp = document.getElementById('inputNewMenuImage');
+        const imgStatus = document.getElementById('newMenuImageStatus');
+
+        if (title) title.innerHTML = '<i data-lucide="plus-circle" class="w-4 h-4 text-pandan"></i> Tambah Menu Baru';
+        if (cancelBtn) cancelBtn.classList.add('hidden');
+        if (saveLabel) saveLabel.textContent = 'Tambahkan Menu';
+        if (nameInp) nameInp.value = '';
+        if (priceInp) priceInp.value = '';
+        if (catInp) catInp.value = 'utama';
+        if (badgeInp) badgeInp.value = '';
+        if (descInp) descInp.value = '';
+        if (imgInp) imgInp.value = '';
+        if (imgStatus) imgStatus.textContent = 'Opsional';
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function populateEditMenuForm(id) {
+        const item = getMenuById(id);
+        if (!item) return;
+        state.editingMenuId = item.id;
+        state.pendingMenuImage = item.image || null;
+
+        const title = document.getElementById('adminMenuFormTitle');
+        const cancelBtn = document.getElementById('btnCancelEditMenu');
+        const saveLabel = document.getElementById('btnSaveMenuLabel');
+        const nameInp = document.getElementById('inputNewMenuName');
+        const priceInp = document.getElementById('inputNewMenuPrice');
+        const catInp = document.getElementById('inputNewMenuCategory');
+        const badgeInp = document.getElementById('inputNewMenuBadge');
+        const descInp = document.getElementById('inputNewMenuDesc');
+        const imgStatus = document.getElementById('newMenuImageStatus');
+
+        if (title) title.innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-amber-600"></i> Edit Menu: ' + escapeHtml(item.name);
+        if (cancelBtn) cancelBtn.classList.remove('hidden');
+        if (saveLabel) saveLabel.textContent = 'Simpan Perubahan';
+        if (nameInp) nameInp.value = item.name;
+        if (priceInp) priceInp.value = String(item.price);
+        if (catInp) catInp.value = item.category || 'utama';
+        if (badgeInp) badgeInp.value = item.badge || '';
+        if (descInp) descInp.value = item.desc || '';
+        if (imgStatus) imgStatus.textContent = item.image ? 'Foto saat ini tersimpan' : 'Belum ada foto';
+        if (nameInp) nameInp.focus();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
       function renderManageModal() {
         const list = document.getElementById('manageMenuList');
+        const countEl = document.getElementById('adminMenuCount');
+        const phoneInp = document.getElementById('inputAdminPhone');
         const noteInput = document.getElementById('inputStoreNote');
-        if (noteInput) noteInput.value = state.storeNote || '';
-        if (!list) return;
+        const qrisOwnerInp = document.getElementById('inputAdminQrisOwner');
+        const geoToggle = document.getElementById('toggleGeofence');
+        const geoLat = document.getElementById('inputGeoLat');
+        const geoLng = document.getElementById('inputGeoLng');
+        const geoRadius = document.getElementById('inputGeoRadius');
 
-        list.innerHTML = MENU_ITEMS.map(function (item) {
+        if (countEl) countEl.textContent = String(state.menus.length);
+        if (phoneInp) phoneInp.value = state.phoneDisplay || DEFAULT_PHONE;
+        if (noteInput) noteInput.value = state.storeNote || '';
+        if (qrisOwnerInp) qrisOwnerInp.value = state.qrisOwner || DEFAULT_QRIS_OWNER;
+
+        if (geoToggle) geoToggle.checked = Boolean(state.adminSecurity.geofenceEnabled);
+        if (geoLat) geoLat.value = state.adminSecurity.lat !== null ? String(state.adminSecurity.lat) : '';
+        if (geoLng) geoLng.value = state.adminSecurity.lng !== null ? String(state.adminSecurity.lng) : '';
+        if (geoRadius) geoRadius.value = String(state.adminSecurity.radiusMeters || 100);
+
+        updateGeoStatusDisplays();
+        renderQrisSection();
+
+        if (!list) return;
+        list.innerHTML = state.menus.map(function (item) {
           const isSoldOut = Boolean(state.soldOut[item.id]);
+          const catText = item.category === 'utama' ? 'Menu Utama' : 'Lauk Tambahan';
           return (
-            '<div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-cream border border-amber-200/70">' +
-            '  <div>' +
-            '    <p class="font-bold text-sm text-espresso">' + escapeHtml(item.name) + '</p>' +
-            '    <p class="text-xs text-stone-500">' + formatRupiah(item.price) + '</p>' +
+            '<div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 p-3 rounded-xl bg-cream border border-amber-200/70">' +
+            '  <div class="min-w-0 flex-1">' +
+            '    <p class="font-bold text-sm text-espresso truncate">' + escapeHtml(item.name) + '</p>' +
+            '    <p class="text-xs text-stone-500">' + formatRupiah(item.price) + ' &bull; ' + catText + '</p>' +
             '  </div>' +
-            '  <button type="button" data-toggle-stock="' + item.id + '" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors ' + (isSoldOut ? 'bg-red-100 text-chili hover:bg-red-200' : 'bg-green-100 text-pandan hover:bg-green-200') + '">' +
-                 (isSoldOut ? 'Habis' : 'Tersedia') +
-            '  </button>' +
+            '  <div class="flex items-center gap-1.5 shrink-0">' +
+            '    <button type="button" data-toggle-stock="' + escapeHtml(item.id) + '" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-colors ' + (isSoldOut ? 'bg-red-100 text-chili hover:bg-red-200' : 'bg-green-100 text-pandan hover:bg-green-200') + '">' +
+                   (isSoldOut ? 'Habis' : 'Tersedia') +
+            '    </button>' +
+            '    <button type="button" data-edit-menu="' + escapeHtml(item.id) + '" class="p-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 transition-colors" title="Edit Menu">' +
+            '      <i data-lucide="pencil" class="w-3.5 h-3.5"></i>' +
+            '    </button>' +
+            '    <button type="button" data-delete-menu="' + escapeHtml(item.id) + '" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-chili transition-colors" title="Hapus Menu">' +
+            '      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>' +
+            '    </button>' +
+            '  </div>' +
             '</div>'
           );
         }).join('');
@@ -1152,7 +1743,7 @@
         lines.push('--------------------------------');
         lines.push('*TOTAL: ' + formatRupiah(order.total) + '*');
         if (order.paymentMethod.indexOf('QRIS') !== -1) {
-          lines.push('Pembayaran Via QRIS A/n ' + QRIS_OWNER);
+          lines.push('Pembayaran Via QRIS A/n ' + (state.qrisOwner || DEFAULT_QRIS_OWNER));
         }
         lines.push('');
         lines.push('Terima kasih!');
@@ -1162,6 +1753,7 @@
       function openReceiptModal(order) {
         state.lastOrder = order;
         const overlay = document.getElementById('receiptModalOverlay');
+        const storeContact = document.getElementById('receiptStoreContact');
         const meta = document.getElementById('receiptMeta');
         const cust = document.getElementById('receiptCustomerInfo');
         const itemsEl = document.getElementById('receiptItems');
@@ -1169,6 +1761,9 @@
         const waBtn = document.getElementById('btnReceiptOpenWa');
         if (!overlay || !meta || !cust || !itemsEl || !totalEl || !waBtn) return;
 
+        if (storeContact) {
+          storeContact.textContent = 'WA: ' + (state.phoneDisplay || DEFAULT_PHONE) + ' • QRIS A/n ' + (state.qrisOwner || DEFAULT_QRIS_OWNER);
+        }
         meta.textContent = order.orderId + ' • ' + order.timestamp;
         cust.innerHTML =
           '<p><strong>Pemesan:</strong> ' + escapeHtml(order.customerName) + '</p>' +
@@ -1190,7 +1785,7 @@
 
         totalEl.textContent = formatRupiah(order.total);
         const msg = buildOrderMessage(order);
-        waBtn.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+        waBtn.href = 'https://wa.me/' + getWaDigits() + '?text=' + encodeURIComponent(msg);
 
         overlay.classList.remove('hidden');
         if (window.lucide) window.lucide.createIcons();
@@ -1242,19 +1837,20 @@
           customerName: customerName,
           orderType: orderTypeEl ? orderTypeEl.value : 'Bungkus (Ambil Sendiri)',
           locationNote: locInput ? locInput.value.trim() : '',
-          paymentMethod: payEl ? payEl.value : 'QRIS (A/n Asep Saepudin)',
+          paymentMethod: payEl ? payEl.value : 'QRIS (A/n ' + (state.qrisOwner || DEFAULT_QRIS_OWNER) + ')',
           items: items,
           total: total
         };
       }
 
       function renderAll() {
-        renderHeroNote();
+        renderStoreIdentity();
         renderMenu();
         renderCombos();
         renderQrisSection();
         renderCartUI();
         renderHistoryBadge();
+        updateAdminVisibility();
         if (window.lucide) {
           window.lucide.createIcons();
         }
@@ -1270,7 +1866,57 @@
         if (el) el.classList.add('hidden');
       }
 
+      function openAdminLoginModal(targetTab) {
+        state.pendingAdminTab = targetTab || 'menu';
+        const overlay = document.getElementById('adminLoginModalOverlay');
+        const passInp = document.getElementById('inputLoginPassword');
+        const errMsg = document.getElementById('loginErrorMsg');
+        const defHint = document.getElementById('loginDefaultHint');
+
+        if (passInp) {
+          passInp.value = '';
+          passInp.type = 'password';
+        }
+        if (errMsg) errMsg.classList.add('hidden');
+        if (defHint) {
+          defHint.classList.toggle('hidden', state.adminSecurity.password !== DEFAULT_ADMIN_PASS);
+        }
+        updateGeoStatusDisplays();
+        if (overlay) overlay.classList.remove('hidden');
+        if (passInp) setTimeout(function () { passInp.focus(); }, 60);
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function openManageModal(initialTab) {
+        if (!state.isAdminLoggedIn) {
+          openAdminLoginModal(initialTab || 'menu');
+          return;
+        }
+        renderManageModal();
+        switchAdminTab(initialTab || 'menu');
+        const manageOverlay = document.getElementById('manageModalOverlay');
+        if (manageOverlay) manageOverlay.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
       function bindEvents() {
+        // Secret 5-tap on brand logo for emergency admin login
+        let logoTapCount = 0;
+        let logoTapTimer = null;
+        const brandLogo = document.getElementById('brandLogoLink');
+        if (brandLogo) {
+          brandLogo.addEventListener('click', function () {
+            logoTapCount += 1;
+            clearTimeout(logoTapTimer);
+            if (logoTapCount >= 5) {
+              logoTapCount = 0;
+              openManageModal('keamanan');
+            } else {
+              logoTapTimer = setTimeout(function () { logoTapCount = 0; }, 1800);
+            }
+          });
+        }
+
         // Search & Category filter
         const searchInput = document.getElementById('menuSearchInput');
         if (searchInput) {
@@ -1303,7 +1949,7 @@
           });
         }
 
-        // Menu Grid actions (delegated)
+        // Menu Grid actions
         const menuGrid = document.getElementById('menuGrid');
         if (menuGrid) {
           menuGrid.addEventListener('click', function (e) {
@@ -1316,7 +1962,7 @@
           });
         }
 
-        // Combo Grid actions (delegated)
+        // Combo Grid actions
         const comboGrid = document.getElementById('comboGrid');
         if (comboGrid) {
           comboGrid.addEventListener('click', function (e) {
@@ -1326,7 +1972,7 @@
           });
         }
 
-        // Cart drawer open/close
+        // Cart drawer
         const btnOpenCart = document.getElementById('btnOpenCart');
         const btnMobileOpenCart = document.getElementById('btnMobileOpenCart');
         const btnCloseCart = document.getElementById('btnCloseCart');
@@ -1341,7 +1987,6 @@
           });
         }
 
-        // Cart list actions & note input (delegated)
         const cartList = document.getElementById('cartItemsList');
         if (cartList) {
           cartList.addEventListener('click', function (e) {
@@ -1359,7 +2004,6 @@
           });
         }
 
-        // Clear cart
         const btnClearCart = document.getElementById('btnClearCart');
         if (btnClearCart) {
           btnClearCart.addEventListener('click', function () {
@@ -1370,7 +2014,6 @@
           });
         }
 
-        // Submit order (WhatsApp + Receipt)
         const btnSubmitOrder = document.getElementById('btnSubmitOrder');
         if (btnSubmitOrder) {
           btnSubmitOrder.addEventListener('click', function () {
@@ -1386,7 +2029,6 @@
           });
         }
 
-        // Copy order text directly from cart
         const btnCopyOrderText = document.getElementById('btnCopyOrderText');
         if (btnCopyOrderText) {
           btnCopyOrderText.addEventListener('click', function () {
@@ -1396,7 +2038,7 @@
           });
         }
 
-        // Receipt modal actions
+        // Receipt modal
         const receiptOverlay = document.getElementById('receiptModalOverlay');
         const btnCloseReceipt = document.getElementById('btnCloseReceipt');
         const btnReceiptCopy = document.getElementById('btnReceiptCopy');
@@ -1429,7 +2071,8 @@
         const btnCopyWa = document.getElementById('btnCopyWa');
         if (btnCopyWa) {
           btnCopyWa.addEventListener('click', function () {
-            copyToClipboard(WA_DISPLAY, 'Nomor WA 0831-2097-7383 disalin!');
+            const phone = state.phoneDisplay || DEFAULT_PHONE;
+            copyToClipboard(phone, 'Nomor WA ' + phone + ' disalin!');
           });
         }
 
@@ -1496,62 +2139,290 @@
           });
         }
 
-        // Manage Warung Modal
+        // Admin Login Modal
+        const loginOverlay = document.getElementById('adminLoginModalOverlay');
+        const btnCloseAdminLogin = document.getElementById('btnCloseAdminLogin');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const btnToggleLoginPass = document.getElementById('btnToggleLoginPass');
+
+        if (btnCloseAdminLogin) {
+          btnCloseAdminLogin.addEventListener('click', function () {
+            if (loginOverlay) loginOverlay.classList.add('hidden');
+          });
+        }
+        if (loginOverlay) {
+          loginOverlay.addEventListener('click', function (e) {
+            if (e.target === loginOverlay) loginOverlay.classList.add('hidden');
+          });
+        }
+        if (btnToggleLoginPass) {
+          btnToggleLoginPass.addEventListener('click', function () {
+            const inp = document.getElementById('inputLoginPassword');
+            if (!inp) return;
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+          });
+        }
+        if (adminLoginForm) {
+          adminLoginForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const inp = document.getElementById('inputLoginPassword');
+            const errMsg = document.getElementById('loginErrorMsg');
+            const entered = inp ? inp.value : '';
+            if (entered === state.adminSecurity.password) {
+              state.isAdminLoggedIn = true;
+              if (loginOverlay) loginOverlay.classList.add('hidden');
+              if (errMsg) errMsg.classList.add('hidden');
+              showToast('Login Admin berhasil!');
+              openManageModal(state.pendingAdminTab || 'menu');
+            } else {
+              if (errMsg) {
+                errMsg.textContent = 'Password salah. Silakan coba lagi.';
+                errMsg.classList.remove('hidden');
+              }
+              if (inp) inp.focus();
+            }
+          });
+        }
+
+        // Admin Panel Modal
         const btnOpenManage = document.getElementById('btnOpenManage');
         const btnQuickUploadQris = document.getElementById('btnQuickUploadQris');
         const btnCloseManage = document.getElementById('btnCloseManage');
+        const btnAdminLogout = document.getElementById('btnAdminLogout');
         const manageOverlay = document.getElementById('manageModalOverlay');
+        const adminTabBar = document.getElementById('adminTabBar');
         const manageMenuList = document.getElementById('manageMenuList');
+        const inputNewMenuImage = document.getElementById('inputNewMenuImage');
+        const btnSaveMenu = document.getElementById('btnSaveMenu');
+        const btnCancelEditMenu = document.getElementById('btnCancelEditMenu');
+        const btnResetDefaultMenus = document.getElementById('btnResetDefaultMenus');
+        const btnSaveAdminPhone = document.getElementById('btnSaveAdminPhone');
+        const btnSaveStoreNote = document.getElementById('btnSaveStoreNote');
+        const btnSaveQrisOwner = document.getElementById('btnSaveQrisOwner');
         const inputQrisFile = document.getElementById('inputQrisFile');
         const btnRemoveQris = document.getElementById('btnRemoveQris');
-        const btnSaveStoreNote = document.getElementById('btnSaveStoreNote');
+        const toggleGeofence = document.getElementById('toggleGeofence');
+        const btnUseCurrentLocation = document.getElementById('btnUseCurrentLocation');
+        const btnSaveGeoSettings = document.getElementById('btnSaveGeoSettings');
+        const btnTestGeoNow = document.getElementById('btnTestGeoNow');
+        const btnSaveAdminPassword = document.getElementById('btnSaveAdminPassword');
 
-        function openManageModal() {
-          renderManageModal();
-          if (manageOverlay) manageOverlay.classList.remove('hidden');
-          if (window.lucide) window.lucide.createIcons();
-        }
-
-        if (btnOpenManage) btnOpenManage.addEventListener('click', openManageModal);
-        if (btnQuickUploadQris) btnQuickUploadQris.addEventListener('click', openManageModal);
+        if (btnOpenManage) btnOpenManage.addEventListener('click', function () { openManageModal('menu'); });
+        if (btnQuickUploadQris) btnQuickUploadQris.addEventListener('click', function () { openManageModal('qris'); });
         if (btnCloseManage) {
           btnCloseManage.addEventListener('click', function () {
+            resetMenuForm();
             if (manageOverlay) manageOverlay.classList.add('hidden');
+          });
+        }
+        if (btnAdminLogout) {
+          btnAdminLogout.addEventListener('click', function () {
+            state.isAdminLoggedIn = false;
+            resetMenuForm();
+            if (manageOverlay) manageOverlay.classList.add('hidden');
+            showToast('Anda telah keluar dari sesi Admin.');
           });
         }
         if (manageOverlay) {
           manageOverlay.addEventListener('click', function (e) {
-            if (e.target === manageOverlay) manageOverlay.classList.add('hidden');
-          });
-        }
-        if (manageMenuList) {
-          manageMenuList.addEventListener('click', function (e) {
-            const btn = e.target.closest('button[data-toggle-stock]');
-            if (!btn) return;
-            const id = btn.getAttribute('data-toggle-stock');
-            state.soldOut[id] = !state.soldOut[id];
-            saveState();
-            renderManageModal();
-            renderAll();
-            const item = getMenuById(id);
-            if (item) {
-              showToast(item.name + (state.soldOut[id] ? ' ditandai Habis' : ' tersedia kembali'));
+            if (e.target === manageOverlay) {
+              resetMenuForm();
+              manageOverlay.classList.add('hidden');
             }
           });
         }
+        if (adminTabBar) {
+          adminTabBar.addEventListener('click', function (e) {
+            const btn = e.target.closest('button[data-admin-tab]');
+            if (!btn) return;
+            switchAdminTab(btn.getAttribute('data-admin-tab') || 'menu');
+          });
+        }
+
+        // Admin: Upload Menu Image
+        if (inputNewMenuImage) {
+          inputNewMenuImage.addEventListener('change', function (e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const imgStatus = document.getElementById('newMenuImageStatus');
+            if (imgStatus) imgStatus.textContent = 'Memproses foto...';
+            compressImageFile(file, 640, function (dataUrl) {
+              state.pendingMenuImage = dataUrl;
+              if (imgStatus) imgStatus.textContent = 'Foto siap disimpan';
+              showToast('Foto menu siap disimpan!');
+            });
+          });
+        }
+
+        // Admin: Add / Save Edited Menu
+        if (btnSaveMenu) {
+          btnSaveMenu.addEventListener('click', function () {
+            const nameInp = document.getElementById('inputNewMenuName');
+            const priceInp = document.getElementById('inputNewMenuPrice');
+            const catInp = document.getElementById('inputNewMenuCategory');
+            const badgeInp = document.getElementById('inputNewMenuBadge');
+            const descInp = document.getElementById('inputNewMenuDesc');
+
+            const name = nameInp ? nameInp.value.trim() : '';
+            const price = priceInp ? parseInt(priceInp.value, 10) : 0;
+            const category = catInp ? catInp.value : 'utama';
+            const badge = badgeInp ? badgeInp.value.trim() : '';
+            const desc = descInp ? descInp.value.trim() : '';
+
+            if (!name) {
+              showToast('Nama menu wajib diisi.', 'error');
+              if (nameInp) nameInp.focus();
+              return;
+            }
+            if (!price || price <= 0) {
+              showToast('Harga menu harus lebih dari Rp 0.', 'error');
+              if (priceInp) priceInp.focus();
+              return;
+            }
+
+            if (state.editingMenuId) {
+              const target = getMenuById(state.editingMenuId);
+              if (target) {
+                target.name = name;
+                target.price = price;
+                target.category = category;
+                target.badge = badge || (category === 'utama' ? 'Menu Utama' : 'Lauk Tambahan');
+                target.desc = desc;
+                if (state.pendingMenuImage !== null) {
+                  target.image = state.pendingMenuImage;
+                }
+                showToast('Menu "' + name + '" berhasil diperbarui!');
+              }
+            } else {
+              const newId = 'menu-' + Date.now();
+              state.menus.push({
+                id: newId,
+                name: name,
+                price: price,
+                category: category,
+                badge: badge || 'Baru',
+                desc: desc || 'Menu baru pilihan Warung Makan Sarapan Pagi.',
+                image: state.pendingMenuImage || ''
+              });
+              showToast('Menu "' + name + '" berhasil ditambahkan!');
+            }
+
+            saveState();
+            resetMenuForm();
+            renderManageModal();
+            renderAll();
+          });
+        }
+
+        if (btnCancelEditMenu) {
+          btnCancelEditMenu.addEventListener('click', resetMenuForm);
+        }
+
+        if (btnResetDefaultMenus) {
+          btnResetDefaultMenus.addEventListener('click', function () {
+            state.menus = DEFAULT_MENU_ITEMS.map(function (m) { return Object.assign({}, m); });
+            state.soldOut = {};
+            saveState();
+            resetMenuForm();
+            renderManageModal();
+            renderAll();
+            showToast('Daftar menu dikembalikan ke 7 menu awal.');
+          });
+        }
+
+        if (manageMenuList) {
+          manageMenuList.addEventListener('click', function (e) {
+            const stockBtn = e.target.closest('button[data-toggle-stock]');
+            if (stockBtn) {
+              const id = stockBtn.getAttribute('data-toggle-stock');
+              state.soldOut[id] = !state.soldOut[id];
+              saveState();
+              renderManageModal();
+              renderAll();
+              const item = getMenuById(id);
+              if (item) showToast(item.name + (state.soldOut[id] ? ' ditandai Habis' : ' tersedia kembali'));
+              return;
+            }
+
+            const editBtn = e.target.closest('button[data-edit-menu]');
+            if (editBtn) {
+              populateEditMenuForm(editBtn.getAttribute('data-edit-menu'));
+              return;
+            }
+
+            const delBtn = e.target.closest('button[data-delete-menu]');
+            if (delBtn) {
+              const id = delBtn.getAttribute('data-delete-menu');
+              const item = getMenuById(id);
+              state.menus = state.menus.filter(function (m) { return m.id !== id; });
+              state.cart = state.cart.filter(function (c) { return c.id !== id; });
+              delete state.soldOut[id];
+              if (state.editingMenuId === id) resetMenuForm();
+              saveState();
+              renderManageModal();
+              renderAll();
+              if (item) showToast('Menu "' + item.name + '" dihapus.');
+            }
+          });
+        }
+
+        // Admin: Save Phone
+        if (btnSaveAdminPhone) {
+          btnSaveAdminPhone.addEventListener('click', function () {
+            const phoneInp = document.getElementById('inputAdminPhone');
+            const val = phoneInp ? phoneInp.value.trim() : '';
+            if (!val || val.replace(/\D/g, '').length < 8) {
+              showToast('Masukkan nomor telepon/WhatsApp yang valid.', 'error');
+              if (phoneInp) phoneInp.focus();
+              return;
+            }
+            state.phoneDisplay = val;
+            saveState();
+            renderAll();
+            showToast('Nomor kontak berhasil diperbarui ke ' + val);
+          });
+        }
+
+        // Admin: Save Store Note
+        if (btnSaveStoreNote) {
+          btnSaveStoreNote.addEventListener('click', function () {
+            const inp = document.getElementById('inputStoreNote');
+            state.storeNote = inp ? inp.value.trim() : '';
+            saveState();
+            renderAll();
+            showToast('Info warung berhasil disimpan!');
+          });
+        }
+
+        // Admin: Save QRIS Owner
+        if (btnSaveQrisOwner) {
+          btnSaveQrisOwner.addEventListener('click', function () {
+            const inp = document.getElementById('inputAdminQrisOwner');
+            const val = inp ? inp.value.trim() : '';
+            if (!val) {
+              showToast('Nama pemilik QRIS tidak boleh kosong.', 'error');
+              if (inp) inp.focus();
+              return;
+            }
+            state.qrisOwner = val;
+            saveState();
+            renderAll();
+            showToast('Nama QRIS diperbarui menjadi A/n ' + val);
+          });
+        }
+
+        // Admin: Upload / Remove QRIS Image
         if (inputQrisFile) {
           inputQrisFile.addEventListener('change', function (e) {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function (ev) {
-              state.qrisImage = String(ev.target.result || '');
+            compressImageFile(file, 800, function (dataUrl) {
+              state.qrisImage = dataUrl;
               saveState();
               renderQrisSection();
               if (window.lucide) window.lucide.createIcons();
-              showToast('Gambar QRIS berhasil disimpan!');
-            };
-            reader.readAsDataURL(file);
+              showToast('Gambar QRIS berhasil diperbarui!');
+            });
           });
         }
         if (btnRemoveQris) {
@@ -1563,13 +2434,103 @@
             showToast('Gambar QRIS dihapus.');
           });
         }
-        if (btnSaveStoreNote) {
-          btnSaveStoreNote.addEventListener('click', function () {
-            const inp = document.getElementById('inputStoreNote');
-            state.storeNote = inp ? inp.value.trim() : '';
+
+        // Admin: Geofence Settings
+        if (btnUseCurrentLocation) {
+          btnUseCurrentLocation.addEventListener('click', function () {
+            if (!navigator.geolocation) {
+              showToast('Browser tidak mendukung GPS.', 'error');
+              return;
+            }
+            showToast('Mengambil titik koordinat GPS...');
+            navigator.geolocation.getCurrentPosition(
+              function (pos) {
+                const latInp = document.getElementById('inputGeoLat');
+                const lngInp = document.getElementById('inputGeoLng');
+                if (latInp) latInp.value = pos.coords.latitude.toFixed(6);
+                if (lngInp) lngInp.value = pos.coords.longitude.toFixed(6);
+                showToast('Koordinat lokasi saat ini berhasil diambil!');
+              },
+              function () {
+                showToast('Gagal mengambil GPS. Izinkan akses lokasi di browser.', 'error');
+              },
+              { enableHighAccuracy: true, timeout: 10000 }
+            );
+          });
+        }
+
+        if (btnSaveGeoSettings) {
+          btnSaveGeoSettings.addEventListener('click', function () {
+            const enabled = toggleGeofence ? toggleGeofence.checked : false;
+            const latInp = document.getElementById('inputGeoLat');
+            const lngInp = document.getElementById('inputGeoLng');
+            const radInp = document.getElementById('inputGeoRadius');
+
+            const latVal = latInp && latInp.value.trim() !== '' ? parseFloat(latInp.value) : null;
+            const lngVal = lngInp && lngInp.value.trim() !== '' ? parseFloat(lngInp.value) : null;
+            const radVal = radInp && radInp.value.trim() !== '' ? parseInt(radInp.value, 10) : 100;
+
+            if (enabled && (latVal === null || lngVal === null || isNaN(latVal) || isNaN(lngVal))) {
+              showToast('Isi Latitude dan Longitude (atau klik Gunakan Lokasi Saya) sebelum mengaktifkan kunci lokasi.', 'error');
+              return;
+            }
+
+            state.adminSecurity.geofenceEnabled = enabled;
+            state.adminSecurity.lat = latVal;
+            state.adminSecurity.lng = lngVal;
+            state.adminSecurity.radiusMeters = radVal >= 10 ? radVal : 100;
             saveState();
-            renderHeroNote();
-            showToast('Info warung berhasil disimpan!');
+
+            if (enabled) {
+              showToast('Kunci lokasi diaktifkan (radius ' + state.adminSecurity.radiusMeters + ' m). Memeriksa GPS...');
+              checkGeofence(true);
+            } else {
+              state.geoCheckStatus = 'idle';
+              updateAdminVisibility();
+              showToast('Kunci lokasi dinonaktifkan. Menu Admin tampil di semua area.');
+            }
+          });
+        }
+
+        if (btnTestGeoNow) {
+          btnTestGeoNow.addEventListener('click', function () {
+            checkGeofence(true);
+          });
+        }
+
+        // Admin: Change Password
+        if (btnSaveAdminPassword) {
+          btnSaveAdminPassword.addEventListener('click', function () {
+            const oldInp = document.getElementById('inputOldPass');
+            const newInp = document.getElementById('inputNewPass');
+            const confInp = document.getElementById('inputConfirmPass');
+
+            const oldP = oldInp ? oldInp.value : '';
+            const newP = newInp ? newInp.value : '';
+            const confP = confInp ? confInp.value : '';
+
+            if (oldP !== state.adminSecurity.password) {
+              showToast('Password lama tidak cocok.', 'error');
+              if (oldInp) oldInp.focus();
+              return;
+            }
+            if (newP.length < 4) {
+              showToast('Password baru minimal 4 karakter.', 'error');
+              if (newInp) newInp.focus();
+              return;
+            }
+            if (newP !== confP) {
+              showToast('Konfirmasi password baru tidak sama.', 'error');
+              if (confInp) confInp.focus();
+              return;
+            }
+
+            state.adminSecurity.password = newP;
+            saveState();
+            if (oldInp) oldInp.value = '';
+            if (newInp) newInp.value = '';
+            if (confInp) confInp.value = '';
+            showToast('Password Admin berhasil diperbarui!');
           });
         }
       }
@@ -1578,6 +2539,9 @@
         loadState();
         bindEvents();
         renderAll();
+        if (state.adminSecurity.geofenceEnabled) {
+          checkGeofence(false);
+        }
       });
     })();
   </script>
